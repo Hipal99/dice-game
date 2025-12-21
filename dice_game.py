@@ -1,20 +1,22 @@
 import random
-import rolling as rolla
+import tools
 from asci import game_art
 
 player_score = 0
 cpu_score = 0
 turns = 10
 print(game_art)
-while turns > 0:
-    roll = input("Do you want to roll the dice? ").upper()
 
-    if roll == "YES":
-        rolla.rollimation()
-        dice_player = random.randint(1, 6)
-        dice_cpu = random.randint(1, 6)
-        print(f"You rolled {dice_player}\n")
-        print(f"CPU rolled {dice_cpu}\n")
+player_name = input("What is you name? ")
+
+while turns > 0:
+    print(f"\n--- TURN {11 - turns} ---")
+    roll = input("Do you want to roll the dice? ").upper()
+    print("\n")
+    if roll == "YES" or roll == "Y":
+        tools.rollimation()
+        dice_player = tools.dice_roll(player_name, 6, 10)
+        dice_cpu = tools.dice_roll("CPU", 6, 10)
         print("=" * 30)
         player_score += dice_player
         cpu_score += dice_cpu
@@ -24,7 +26,7 @@ while turns > 0:
         print("=" * 30)
         print(f"there are {turns} turns left\n")
     
-    elif roll == "NO":
+    elif roll == "NO" or roll == "N":
         print(f"Your score was {player_score}")
         print(f"CPU score was {cpu_score}")
         print("cya")
@@ -35,8 +37,8 @@ while turns > 0:
         print("Please type either yes or no")
 
 if player_score > cpu_score:
-    print(f"You win with a score of {player_score}")
+    print(f"{player_name} wins with a score of {player_score} against CPU with a score of {cpu_score}")
 elif cpu_score > player_score:
-    print(f"You lose with a score of {player_score}")
+    print(f"{player_name} loses with a score of {player_score} against CPU with a score of {cpu_score}")
 else:
     print(f"Its a tie, {player_score} to {cpu_score}")
